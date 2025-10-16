@@ -1,0 +1,12 @@
+# SharePoint File Download Requirements
+
+# Office365 REST API Client for Python
+# Provides SharePoint authentication and file operations
+Office365-REST-Python-Client>=2.5.0
+
+# Requests - HTTP library (dependency of Office365 client)
+requests>=2.31.0
+
+# Optional: python-dotenv for better .env file handling
+# Uncomment if you want to use environment variables more robustly
+# python-dotenv>=1.0.0

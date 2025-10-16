@@ -1,0 +1,44 @@
+So I get this error now: 
+  ⎿  Error: Traceback (most recent call last):
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/auth/providers/acs_token_provider.py", line 44, in get_app_only_access_token
+         return self._get_app_only_access_token(url_info.hostname, realm)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/auth/providers/acs_token_provider.py", line 78, in _get_app_only_access_token
+         response.raise_for_status()
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+         raise HTTPError(http_error_msg, response=self)
+     requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://accounts.accesscontrol.windows.net/1a9a6c3f-5a39-45a7-8211-6aaadc427846/tokens/OAuth/2
+
+     During handling of the above exception, another exception occurred:
+
+     Traceback (most recent call last):
+       File "/Users/rohit/Desktop/code/srmd/sharepoint.py", line 29, in <module>
+         download_file_from_sharepoint_shared_link(test_url, output_path, sharepoint_base)
+       File "/Users/rohit/Desktop/code/srmd/sharepoint.py", line 19, in download_file_from_sharepoint_shared_link
+         .execute_query()
+          ^^^^^^^^^^^^^^^
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/client_object.py", line 55, in execute_query
+         self.context.execute_query()
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/client_runtime_context.py", line 173, in execute_query
+         self.pending_request().execute_query(qry)
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/client_request.py", line 37, in execute_query
+         response = self.execute_request_direct(request)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/client_request.py", line 46, in execute_request_direct
+         self.beforeExecute.notify(request)
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/types/event_handler.py", line 41, in notify
+         listener(*args, **kwargs)
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/sharepoint/client_context.py", line 272, in _authenticate_request
+         self.authentication_context.authenticate_request(request)
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/auth/authentication_context.py", line 275, in authenticate_request
+         self._authenticate(request)
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/auth/authentication_context.py", line 229, in _authenticate
+         provider.authenticate_request(request)
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/auth/providers/acs_token_provider.py", line 36, in authenticate_request
+         self._cached_token = self.get_app_only_access_token()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       File "/Users/rohit/miniconda3/envs/venv/lib/python3.11/site-packages/office365/runtime/auth/providers/acs_token_provider.py", line 51, in get_app_only_access_token
+         raise ValueError(self.error)
+     ValueError: {"error":"invalid_client","error_description":"AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'ab492690-0f4e-4045-99c8-efbf59097421'. Trace ID: 
+     df1984fb-6975-47a9-bdc8-30a8d8c90100 Correlation ID: 95fdd634-cd84-4511-af1f-62a80bab75a4 Timestamp: 2025-10-09 16:55:00Z","error_codes":[7000215],"timestamp":"2025-10-09 
+     16:55:00Z","trace_id":"df1984fb-6975-47a9-bdc8-30a8d8c90100","correlation_id":"95fdd634-cd84-4511-af1f-62a80bab75a4","error_uri":"https://accounts.accesscontrol.windows.net/error?code=7000215"}
